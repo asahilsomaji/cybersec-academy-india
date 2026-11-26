@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KavachLabs Academy — 100% Online Cybersecurity Training (Prototype)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 text-slate-950 shadow-lg shadow-cyan-500/20">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <div>
+          <span class="block text-sm font-bold tracking-tight text-white sm:text-base" data-bind="brandName">KavachLabs Academy</span>
+          <span class="block text-[11px] font-medium text-cyan-400" data-bind="location">100% Online · India</span>
+        </div>
+      </button>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary Navigation">
+        <button type="button" data-nav="home" class="nav-btn rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-900 hover:text-white">Home</button>
+        <button type="button" data-nav="tracks" class="nav-btn rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-900 hover:text-white">Tracks</button>
+        <button type="button" data-nav="syllabus" class="nav-btn rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-900 hover:text-white">Lab Syllabus</button>
+        <button type="button" data-nav="corporate" class="nav-btn rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-900 hover:text-white">Corporate B2B</button>
+        <button type="button" data-nav="verify" class="nav-btn rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-900 hover:text-white">Verify Certificate</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="openCustomizerBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-cyan-500/60 hover:text-cyan-300">
+          <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5"></i>
+          <span>Customize Brand</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" class="inline-flex items-center justify-center rounded-lg border border-slate-800 p-2 text-slate-300 hover:bg-slate-900 md:hidden" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileNav" class="hidden border-t border-slate-800 bg-slate-950 px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-1">
+        <button type="button" data-nav="home" class="nav-btn rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-300 hover:bg-slate-900">Home</button>
+        <button type="button" data-nav="tracks" class="nav-btn rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-300 hover:bg-slate-900">Tracks</button>
+        <button type="button" data-nav="syllabus" class="nav-btn rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-300 hover:bg-slate-900">Lab Syllabus</button>
+        <button type="button" data-nav="corporate" class="nav-btn rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-300 hover:bg-slate-900">Corporate B2B</button>
+        <button type="button" data-nav="verify" class="nav-btn rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-300 hover:bg-slate-900">Verify Certificate</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view-panel active space-y-16">
+      <!-- Hero -->
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold text-cyan-300">
+            <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+            <span data-bind="tagline">100% Online Hands-On Cybersecurity Training</span>
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-tight">
+            Master real-world cyber defense &amp; offensive security from anywhere.
+          </h1>
+          <p class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            No physical classrooms required. Train inside live browser-based cyber ranges, join weekend mentor cohorts, and earn employer-verifiable credentials with <span class="font-semibold text-white" data-bind="brandName">KavachLabs Academy</span>.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" data-nav-go="tracks" class="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-400">
+              <span>Explore Training Tracks</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+            <button type="button" data-nav-go="syllabus" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white">
+              <i data-lucide="terminal" class="h-4 w-4 text-cyan-400"></i>
+              <span>Inspect Lab Syllabus</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-4 border-t border-slate-800 pt-6">
+            <div>
+              <p class="text-2xl font-bold text-white">100%</p>
+              <p class="text-xs text-slate-400">Cloud Browser Labs</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-white">6–8 Wks</p>
+              <p class="text-xs text-slate-400">Live Mentor Cohorts</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-white">24/7</p>
+              <p class="text-xs text-slate-400">Recorded Replays &amp; Lab Access</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulated Terminal Preview -->
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-4 py-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+              </div>
+              <span class="font-mono-code text-[11px] text-slate-400">cloud-lab@<span data-bind="domain">kavachlabs.in</span></span>
+            </div>
+            <div class="space-y-3 p-5 font-mono-code text-xs leading-relaxed text-slate-300">
+              <p><span class="text-cyan-400">$</span> ./launch-range --track soc-level-1</p>
+              <p class="text-emerald-400">[OK] Isolated SIEM + Kali sandbox provisioned in 14s</p>
+              <p><span class="text-cyan-400">$</span> analyze-pcap --alert "Brute Force SSH"</p>
+              <p class="text-slate-400">→ Source IP: 185.220.101.42 | Failed attempts: 418</p>
+              <p class="text-slate-400">→ Recommended rule: Block ASN &amp; enable fail2ban</p>
+              <div class="mt-4 rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Prototype Quick-Start</p>
+                <p class="mt-1 font-sans text-xs text-slate-300">Edit <span class="font-mono-code text-white">SITE_CONFIG</span> in this HTML file (or click <strong>Customize Brand</strong> above) to swap in your company name, domain, and email before hosting.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How Online Delivery Works -->
+      <div class="space-y-6 border-t border-slate-800/80 pt-12">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Zero-Office Operating Model</h2>
+            <p class="text-sm text-slate-400">Built for lean, fully remote delivery across India.</p>
+          </div>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+            <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+              <i data-lucide="video" class="h-5 w-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">Live Weekend Cohorts</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Interactive Zoom/Meet walkthroughs with live Q&amp;A, plus instant cloud recordings for working professionals.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+            <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+              <i data-lucide="cloud" class="h-5 w-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">Browser-Based Cyber Labs</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Students practice attack &amp; defense scenarios in isolated cloud VMs—no heavy local hardware or classroom PCs needed.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+            <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+              <i data-lucide="badge-check" class="h-5 w-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">Verifiable Credentials</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Every graduate receives a unique certificate ID employers can verify directly on your website.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TRACKS ==================== -->
+    <section id="view-tracks" class="view-panel space-y-8">
+      <div class="flex flex-col justify-between gap-4 border-b border-slate-800 pb-6 md:flex-row md:items-end">
+        <div>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">Online Cybersecurity Tracks</h2>
+          <p class="mt-1 text-sm text-slate-400">Filter by skill level or specialization. Click any track to test the enrollment checkout flow.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="trackFilters">
+          <button type="button" data-filter="all" class="filter-btn rounded-lg bg-cyan-500 px-3.5 py-1.5 text-xs font-bold text-slate-950">All Tracks</button>
+          <button type="button" data-filter="Beginner" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-slate-500">Beginner</button>
+          <button type="button" data-filter="Intermediate" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-slate-500">Intermediate</button>
+          <button type="button" data-filter="Advanced" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-slate-500">Advanced</button>
+        </div>
+      </div>
+
+      <div id="tracksGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: LAB SYLLABUS ==================== -->
+    <section id="view-syllabus" class="view-panel space-y-8">
+      <div class="border-b border-slate-800 pb-6">
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">Hands-On Lab Syllabus</h2>
+        <p class="mt-1 text-sm text-slate-400">Select a track to inspect weekly modules and cloud lab exercises.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="syllabusTabs"></div>
+      <div id="syllabusContent" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: CORPORATE B2B ==================== -->
+    <section id="view-corporate" class="view-panel space-y-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="space-y-5 lg:col-span-5">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">Corporate &amp; Team Upskilling</h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Deliver private online security workshops for engineering, IT, and compliance teams across India—complete with custom phishing simulations, OWASP secure-coding labs, and attendance reports.
+          </p>
+          <div class="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 text-sm">
+            <div class="flex items-start gap-3">
+              <i data-lucide="mail" class="mt-0.5 h-4 w-4 text-cyan-400"></i>
+              <div>
+                <p class="font-semibold text-white">Direct B2B Desk</p>
+                <p class="font-mono-code text-xs text-cyan-300" data-bind="email">admissions@kavachlabs.in</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="file-text" class="mt-0.5 h-4 w-4 text-cyan-400"></i>
+              <div>
+                <p class="font-semibold text-white">GST &amp; Invoicing Ready</p>
+                <p class="text-xs text-slate-400">SAC 999293 corporate training invoices available upon GST registration.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="b2bForm" class="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+            <h3 class="text-lg font-bold text-white">Request a Corporate Workshop Proposal</h3>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300" for="b2bName">Your Name</label>
+                <input id="b2bName" required type="text" placeholder="e.g. Rohan Deshmukh" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300" for="b2bCompany">Company Name</label>
+                <input id="b2bCompany" required type="text" placeholder="e.g. FinServe Tech Pvt Ltd" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none" />
+              </div>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300" for="b2bEmail">Work Email</label>
+                <input id="b2bEmail" required type="email" placeholder="rohan@company.in" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300" for="b2bSize">Team Size</label>
+                <select id="b2bSize" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-cyan-500 focus:outline-none">
+                  <option value="10–25">10–25 learners</option>
+                  <option value="26–50">26–50 learners</option>
+                  <option value="50+">50+ learners</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-slate-300" for="b2bTopic">Training Focus</label>
+              <textarea id="b2bTopic" rows="3" placeholder="e.g. OWASP Top 10 for backend developers or SOC phishing triage..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400">
+              <span>Generate Proposal Request</span>
+              <i data-lucide="send" class="h-4 w-4"></i>
+            </button>
+            <div id="b2bSuccess" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-200"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: VERIFY CERTIFICATE ==================== -->
+    <section id="view-verify" class="view-panel space-y-8">
+      <div class="mx-auto max-w-2xl space-y-6">
+        <div class="text-center">
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">Verify a Graduate Certificate</h2>
+          <p class="mt-1.5 text-sm text-slate-400">Employers can confirm authenticity using the certificate ID printed on a student's credential.</p>
+        </div>
+
+        <form id="verifyForm" class="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:flex-row">
+          <input id="certInput" type="text" placeholder="Enter Certificate ID (e.g. KVL-2026-0101)" class="font-mono-code flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none" />
+          <button type="submit" class="rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400">Verify ID</button>
+        </form>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
+          <span>Try sample IDs:</span>
+          <button type="button" data-sample-cert="KVL-2026-0101" class="sample-cert rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono-code text-cyan-300 hover:border-cyan-500">KVL-2026-0101</button>
+          <button type="button" data-sample-cert="KVL-2026-0102" class="sample-cert rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono-code text-cyan-300 hover:border-cyan-500">KVL-2026-0102</button>
+          <button type="button" data-sample-cert="KVL-2026-0103" class="sample-cert rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono-code text-cyan-300 hover:border-cyan-500">KVL-2026-0103</button>
+        </div>
+
+        <div id="verifyResult" class="hidden rounded-2xl border p-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 border-t border-slate-800/80 bg-slate-950 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <span class="font-semibold text-slate-200" data-bind="brandName">KavachLabs Academy</span> · <span data-bind="location">100% Online · India</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <span>Admissions: <span class="font-mono-code text-slate-200" data-bind="email">admissions@kavachlabs.in</span></span>
+        <span>Support: <span class="font-mono-code text-slate-200" data-bind="supportEmail">support@kavachlabs.in</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ENROLLMENT CHECKOUT MODAL -->
+  <div id="enrollModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Prototype Checkout Preview</p>
+          <h3 id="modalTrackTitle" class="mt-1 text-lg font-bold text-white">Track Name</h3>
+        </div>
+        <button id="closeEnrollModal" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white" aria-label="Close">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <form id="enrollForm" class="mt-5 space-y-4">
+        <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-sm">
+          <span class="text-slate-400">Cohort Fee</span>
+          <span id="modalTrackPrice" class="font-mono-code text-base font-bold text-white">₹14,999</span>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300" for="stuName">Student Full Name</label>
+          <input id="stuName" required type="text" placeholder="Full name for certificate" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300" for="stuEmail">Student Email</label>
+          <input id="stuEmail" required type="email" placeholder="student@example.com" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300" for="stuPayMode">Payment Mode (Razorpay Simulation)</label>
+          <select id="stuPayMode" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none">
+            <option value="UPI / QR">UPI / QR (GPay, PhonePe)</option>
+            <option value="Debit / Credit Card">Debit / Credit Card</option>
+            <option value="Netbanking">Netbanking</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-cyan-500 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400">Simulate Enrollment</button>
+        <div id="enrollConfirm" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs text-emerald-200"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BRAND CUSTOMIZER MODAL -->
+  <div id="customizerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Live Prototype Customizer</p>
+          <h3 class="mt-1 text-lg font-bold text-white">Preview Your Own Brand Details</h3>
+        </div>
+        <button id="closeCustomizerModal" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white" aria-label="Close">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <form id="customizerForm" class="mt-4 space-y-3.5">
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300" for="cfgBrand">Company Name</label>
+          <input id="cfgBrand" required type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300" for="cfgDomain">Website Domain</label>
+          <input id="cfgDomain" required type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300" for="cfgEmail">Company Email</label>
+          <input id="cfgEmail" required type="email" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300" for="cfgLocation">Location Label</label>
+          <input id="cfgLocation" required type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-cyan-500 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400">Apply to Prototype</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       CUSTOMIZE HERE WHEN HOSTING ON YOUR LOCAL MACHINE / SERVER
+       ========================================================= */
+    const SITE_CONFIG = {
+      brandName: "KavachLabs Academy",
+      tagline: "100% Online Hands-On Cybersecurity Training",
+      domain: "kavachlabs.in",
+      email: "admissions@kavachlabs.in",
+      supportEmail: "support@kavachlabs.in",
+      location: "100% Online · India"
+    };
+
+    const TRACKS = [
+      {
+        id: "soc-l1",
+        title: "SOC Analyst Level 1 Bootcamp",
+        level: "Beginner",
+        category: "Blue Team / SOC",
+        duration: "8 Weeks · Live + Labs",
+        labs: "18 Browser Labs",
+        price: "₹14,999",
+        summary: "Log analysis, SIEM alert triage, phishing investigation, and incident response playbooks.",
+        modules: [
+          { week: "Weeks 1–2", title: "Networking, TCP/IP & Packet Capture", lab: "Wireshark HTTP & DNS anomaly hunt" },
+          { week: "Weeks 3–4", title: "Linux & Windows Event Log Forensics", lab: "Detecting brute-force & PowerShell persistence" },
+          { week: "Weeks 5–6", title: "SIEM Triage & Threat Intelligence", lab: "Building Wazuh/Elastic correlation rules" },
+          { week: "Weeks 7–8", title: "Live Incident Response Capstone", lab: "Full simulated ransomware triage & report" }
+        ]
+      },
+      {
+        id: "web-pentest",
+        title: "Web App Pentesting & Bug Bounty",
+        level: "Intermediate",
+        category: "Red Team",
+        duration: "6 Weeks · Live + Labs",
+        labs: "22 Target Apps",
+        price: "₹18,999",
+        summary: "Master OWASP Top 10, Burp Suite workflows, API exploitation, and professional vulnerability reporting.",
+        modules: [
+          { week: "Weeks 1–2", title: "Reconnaissance & Burp Suite Mastery", lab: "Subdomain enumeration & proxy interception" },
+          { week: "Weeks 3–4", title: "Injection, Auth Bypass & IDOR", lab: "Exploiting broken access control on demo SaaS" },
+          { week: "Weeks 5–6", title: "API Security & Bug Bounty Reporting", lab: "Writing executive & CVSS-scored PoC reports" }
+        ]
+      },
+      {
+        id: "cloud-sec",
+        title: "Cloud & DevSecOps Engineering",
+        level: "Advanced",
+        category: "Cloud Security",
+        duration: "6 Weeks · Live + Labs",
+        labs: "14 Cloud Sandboxes",
+        price: "₹22,999",
+        summary: "IAM least-privilege hardening, container scanning, CI/CD pipeline security, and Kubernetes defense.",
+        modules: [
+          { week: "Weeks 1–2", title: "Cloud IAM & VPC Hardening", lab: "Auditing misconfigured S3 & IAM roles" },
+          { week: "Weeks 3–4", title: "CI/CD & Container Supply Chain", lab: "Integrating Trivy & SAST gates in GitHub Actions" },
+          { week: "Weeks 5–6", title: "Kubernetes Runtime Defense", lab: "Detecting container escape & network policy enforcement" }
+        ]
+      }
+    ];
+
+    const CERTIFICATES = {
+      "KVL-2026-0101": { name: "Aarav Kulkarni", track: "SOC Analyst Level 1 Bootcamp", date: "18 Oct 2026", status: "Valid & Verified" },
+      "KVL-2026-0102": { name: "Sneha Joshi", track: "Web App Pentesting & Bug Bounty", date: "02 Nov 2026", status: "Valid & Verified" },
+      "KVL-2026-0103": { name: "Vikramaditya Nair", track: "Cloud & DevSecOps Engineering", date: "19 Nov 2026", status: "Valid & Verified" }
+    };
+
+    let activeFilter = "all";
+    let activeSyllabusId = TRACKS[0].id;
+
+    function applyConfig() {
+      document.title = `${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`;
+      document.querySelectorAll("[data-bind]").forEach((el) => {
+        const key = el.getAttribute("data-bind");
+        if (SITE_CONFIG[key]) el.textContent = SITE_CONFIG[key];
+      });
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const isCurrent = btn.getAttribute("data-nav") === viewName;
+        btn.classList.toggle("bg-slate-900", isCurrent);
+        btn.classList.toggle("text-cyan-400", isCurrent);
+        btn.classList.toggle("text-slate-300", !isCurrent);
+      });
+      document.getElementById("mobileNav").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderTracks() {
+      const grid = document.getElementById("tracksGrid");
+      const list = activeFilter === "all" ? TRACKS : TRACKS.filter((t) => t.level === activeFilter);
+      grid.innerHTML = list.map((t) => `
+        <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-cyan-500/40">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="rounded-md bg-cyan-500/15 px-2.5 py-1 font-semibold text-cyan-300">${t.category}</span>
+              <span class="font-mono-code text-slate-400">${t.level}</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-white">${t.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">${t.summary}</p>
+          </div>
+          <div class="mt-6 space-y-4 border-t border-slate-800 pt-4">
+            <div class="flex items-center justify-between text-xs text-slate-300">
+              <span>${t.duration}</span>
+              <span class="font-mono-code text-cyan-300">${t.labs}</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono-code text-lg font-bold text-white">${t.price}</span>
+              <div class="flex gap-2">
+                <button type="button" data-syllabus-jump="${t.id}" class="rounded-lg border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500">Syllabus</button>
+                <button type="button" data-enroll-id="${t.id}" class="rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-400">Enroll</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-enroll-id]").forEach((btn) => {
+        btn.addEventListener("click", () => openEnrollModal(btn.getAttribute("data-enroll-id")));
+      });
+      grid.querySelectorAll("[data-syllabus-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSyllabusId = btn.getAttribute("data-syllabus-jump");
+          renderSyllabus();
+          switchView("syllabus");
+        });
+      });
+    }
+
+    function renderSyllabus() {
+      const tabsEl = document.getElementById("syllabusTabs");
+      tabsEl.innerHTML = TRACKS.map((t) => {
+        const active = t.id === activeSyllabusId;
+        return `<button type="button" data-syl-tab="${t.id}" class="rounded-xl px-4 py-2 text-xs font-semibold transition ${active ? "bg-cyan-500 text-slate-950 font-bold" : "border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500"}">${t.title}</button>`;
+      }).join("");
+
+      tabsEl.querySelectorAll("[data-syl-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSyllabusId = btn.getAttribute("data-syl-tab");
+          renderSyllabus();
+        });
+      });
+
+      const track = TRACKS.find((t) => t.id === activeSyllabusId) || TRACKS[0];
+      document.getElementById("syllabusContent").innerHTML = track.modules.map((m, idx) => `
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+          <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <div>
+              <span class="font-mono-code text-xs font-semibold text-cyan-400">MODULE 0${idx + 1} · ${m.week}</span>
+              <h3 class="mt-1 text-base font-bold text-white">${m.title}</h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono-code text-xs text-emerald-300">
+              Lab: ${m.lab}
+            </span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openEnrollModal(trackId) {
+      const track = TRACKS.find((t) => t.id === trackId);
+      if (!track) return;
+      document.getElementById("modalTrackTitle").textContent = track.title;
+      document.getElementById("modalTrackPrice").textContent = track.price;
+      document.getElementById("enrollConfirm").classList.add("hidden");
+      document.getElementById("enrollForm").reset();
+      const modal = document.getElementById("enrollModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function verifyCertificate(rawId) {
+      const id = (rawId || "").trim().toUpperCase();
+      const box = document.getElementById("verifyResult");
+      box.classList.remove("hidden", "border-emerald-500/40", "bg-emerald-500/10", "border-rose-500/40", "bg-rose-500/10");
+      if (CERTIFICATES[id]) {
+        const c = CERTIFICATES[id];
+        box.classList.add("border-emerald-500/40", "bg-emerald-500/10");
+        box.innerHTML = `
+          <p class="font-mono-code text-xs font-bold uppercase tracking-wider text-emerald-400">${c.status}</p>
+          <h3 class="mt-1 text-lg font-bold text-white">${c.name}</h3>
+          <p class="mt-1 text-sm text-slate-200">Completed <strong>${c.track}</strong> on ${c.date}</p>
+          <p class="mt-2 font-mono-code text-xs text-slate-400">Issued by ${SITE_CONFIG.brandName} · ID: ${id}</p>
+        `;
+      } else {
+        box.classList.add("border-rose-500/40", "bg-rose-500/10");
+        box.innerHTML = `
+          <p class="font-mono-code text-xs font-bold uppercase tracking-wider text-rose-400">Not Found</p>
+          <p class="mt-1 text-sm text-slate-200">No record matched <span class="font-mono-code text-white">${id || "empty input"}</span>. Try one of the sample IDs above.</p>
+        `;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyConfig();
+      renderTracks();
+      renderSyllabus();
+      switchView("home");
+      if (window.lucide) lucide.createIcons();
+
+      document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("home"));
+      document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+        document.getElementById("mobileNav").classList.toggle("hidden");
+      });
+
+      document.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.getAttribute("data-nav")));
+      });
+      document.querySelectorAll("[data-nav-go]").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.getAttribute("data-nav-go")));
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            const on = b.getAttribute("data-filter") === activeFilter;
+            b.className = on
+              ? "filter-btn rounded-lg bg-cyan-500 px-3.5 py-1.5 text-xs font-bold text-slate-950"
+              : "filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-slate-500";
+          });
+          renderTracks();
+        });
+      });
+
+      document.getElementById("closeEnrollModal").addEventListener("click", () => {
+        const m = document.getElementById("enrollModal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+
+      document.getElementById("enrollForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("stuName").value.trim();
+        const mode = document.getElementById("stuPayMode").value;
+        const track = document.getElementById("modalTrackTitle").textContent;
+        const ref = "RZP-DEMO-" + Math.floor(100000 + Math.random() * 900000);
+        const box = document.getElementById("enrollConfirm");
+        box.textContent = `Demo checkout complete for ${name} (${track}) via ${mode}. Reference: ${ref}. Connect your live Razorpay Payment Page URL here when hosting.`;
+        box.classList.remove("hidden");
+      });
+
+      document.getElementById("b2bForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const company = document.getElementById("b2bCompany").value.trim();
+        const size = document.getElementById("b2bSize").value;
+        const box = document.getElementById("b2bSuccess");
+        box.textContent = `Prototype inquiry captured for ${company} (${size} learners). When hosted, connect this form to Formspree, Web3Forms, or your ${SITE_CONFIG.email} inbox.`;
+        box.classList.remove("hidden");
+        e.target.reset();
+      });
+
+      document.getElementById("verifyForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        verifyCertificate(document.getElementById("certInput").value);
+      });
+
+      document.querySelectorAll(".sample-cert").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-sample-cert");
+          document.getElementById("certInput").value = val;
+          verifyCertificate(val);
+        });
+      });
+
+      const custModal = document.getElementById("customizerModal");
+      document.getElementById("openCustomizerBtn").addEventListener("click", () => {
+        document.getElementById("cfgBrand").value = SITE_CONFIG.brandName;
+        document.getElementById("cfgDomain").value = SITE_CONFIG.domain;
+        document.getElementById("cfgEmail").value = SITE_CONFIG.email;
+        document.getElementById("cfgLocation").value = SITE_CONFIG.location;
+        custModal.classList.remove("hidden");
+        custModal.classList.add("flex");
+      });
+      document.getElementById("closeCustomizerModal").addEventListener("click", () => {
+        custModal.classList.add("hidden");
+        custModal.classList.remove("flex");
+      });
+      document.getElementById("customizerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        SITE_CONFIG.brandName = document.getElementById("cfgBrand").value.trim();
+        SITE_CONFIG.domain = document.getElementById("cfgDomain").value.trim();
+        SITE_CONFIG.email = document.getElementById("cfgEmail").value.trim();
+        SITE_CONFIG.supportEmail = "support@" + SITE_CONFIG.domain;
+        SITE_CONFIG.location = document.getElementById("cfgLocation").value.trim();
+        applyConfig();
+        custModal.classList.add("hidden");
+        custModal.classList.remove("flex");
+      });
+    });
+  </script>
+</body>
+</html>
